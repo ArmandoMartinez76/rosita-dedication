@@ -1,0 +1,15 @@
+<div class="envelope-container float-anim" [class.open]="isOpen" (click)="open()">
+  <div class="envelope">
+    <div class="flap"></div>
+    <div class="body"></div>
+    <div class="wax-seal">
+      <span>R</span>
+    </div>
+    <div class="letter-peek">
+      <p class="script-text">Para Rosita...</p>
+    </div>
+  </div>
+  @if (!isOpen) {
+    <p class="instruction fade-in">Toca para abrir</p>
+  }
+</div>

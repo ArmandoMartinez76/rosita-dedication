@@ -1,0 +1,136 @@
+.envelope-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: pointer;
+  perspective: 1000px;
+}
+
+.envelope {
+  position: relative;
+  width: 320px;
+  height: 200px;
+  background-color: var(--envelope-color);
+  border-radius: 4px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+  transition: transform 0.5s ease;
+  z-index: 10;
+}
+
+.envelope:hover {
+  transform: scale(1.02);
+}
+
+.flap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  border-left: 160px solid transparent;
+  border-right: 160px solid transparent;
+  border-top: 110px solid var(--envelope-flap);
+  transform-origin: top;
+  transition: transform 1s ease-in-out, z-index 0.1s 1s;
+  z-index: 4;
+}
+
+.body {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  border-left: 160px solid transparent;
+  border-right: 160px solid transparent;
+  border-bottom: 110px solid #b3cde6;
+  z-index: 3;
+}
+
+.envelope::before, .envelope::after {
+  content: '';
+  position: absolute;
+  width: 0;
+  height: 0;
+  z-index: 3;
+}
+
+.envelope::before {
+  left: 0;
+  top: 0;
+  border-top: 100px solid transparent;
+  border-bottom: 100px solid transparent;
+  border-left: 160px solid var(--envelope-color);
+}
+
+.envelope::after {
+  right: 0;
+  top: 0;
+  border-top: 100px solid transparent;
+  border-bottom: 100px solid transparent;
+  border-right: 160px solid var(--envelope-color);
+}
+
+.wax-seal {
+  position: absolute;
+  top: 90px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 50px;
+  height: 50px;
+  background: radial-gradient(circle at 30% 30%, #bf1f3a, #8a0c20);
+  border-radius: 50%;
+  z-index: 5;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #fff;
+  font-family: var(--font-script);
+  font-size: 24px;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.2), inset 0 -2px 4px rgba(0,0,0,0.3);
+  transition: opacity 0.5s;
+}
+
+.letter-peek {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  right: 10px;
+  bottom: 10px;
+  background: var(--letter-bg);
+  z-index: 2;
+  transition: transform 1.5s ease-in-out;
+  display: flex;
+  justify-content: center;
+  padding-top: 20px;
+  border-radius: 4px;
+  box-shadow: 0 -2px 5px rgba(0,0,0,0.05);
+}
+
+.letter-peek p {
+  color: var(--text-primary);
+  font-size: 1.8rem;
+}
+
+.instruction {
+  margin-top: 30px;
+  font-size: 1.1rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--text-primary);
+  opacity: 0.7;
+}
+
+/* Open State */
+.open .flap {
+  transform: rotateX(180deg);
+  z-index: 1;
+}
+
+.open .wax-seal {
+  opacity: 0;
+}
+
+.open .letter-peek {
+  transform: translateY(-120px);
+}

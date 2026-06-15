@@ -1,0 +1,11 @@
+<main class="app-container">
+  @if (!showLetter) {
+    <div class="envelope-wrapper fade-in">
+      <app-envelope (openLetter)="onOpenLetter()"></app-envelope>
+    </div>
+  } @else {
+    <div class="letter-wrapper fade-in">
+      <app-letter></app-letter>
+    </div>
+  }
+</main>

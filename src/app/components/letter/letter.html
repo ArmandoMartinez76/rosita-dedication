@@ -1,0 +1,41 @@
+<div class="letter-container fade-in">
+  <!-- Heart Particles -->
+  <div class="hearts-container">
+    @for (heart of hearts(); track heart.id) {
+      <div class="particle-heart" 
+           [style.left]="heart.left" 
+           [style.font-size]="heart.size"
+           [style.animation-duration]="heart.animationDuration">
+        ❤️
+      </div>
+    }
+  </div>
+
+  <div class="paper">
+    <div class="content" [class.fade-out]="fadeState() === 'out'" [class.fade-in-content]="fadeState() === 'in'">
+      <div class="page-number">Página {{ currentPage() + 1 }} de {{ pages.length }}</div>
+      
+      <!-- track by unique combination so Angular completely redraws elements and triggers CSS animation -->
+      @for (p of pages[currentPage()]; track p.text + currentPage() + $index) {
+        <p class="{{ p.class }}" [class.script-text]="p.isScript" [style.animation-delay]="($index * 0.8 + 0.3) + 's'">
+          {{ p.text }}
+        </p>
+      }
+    </div>
+    
+    <div class="navigation-buttons">
+      <button class="nav-btn" (click)="prevPage()" [disabled]="currentPage() === 0 || fadeState() !== 'none'" [class.invisible]="currentPage() === 0">
+        <span class="icon">&larr;</span> Anterior
+      </button>
+      <button class="nav-btn" (click)="nextPage()" [disabled]="currentPage() === pages.length - 1 || fadeState() !== 'none'" [class.invisible]="currentPage() === pages.length - 1">
+        Siguiente <span class="icon">&rarr;</span>
+      </button>
+    </div>
+
+    <!-- Decorative elements -->
+    <div class="decor top-left"></div>
+    <div class="decor top-right"></div>
+    <div class="decor bottom-left"></div>
+    <div class="decor bottom-right"></div>
+  </div>
+</div>

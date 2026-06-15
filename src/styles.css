@@ -1,0 +1,70 @@
+/* Global Styles for Elizabeth Dedication */
+:root {
+  /* Color Palette - Soft Blues & Romantic Hues */
+  --bg-color: #fce4ec; /* light pink */
+  --envelope-color: #f48fb1;
+  --envelope-flap: #f06292;
+  --letter-bg: #fffbf0; /* Warm paper-like white */
+  --text-primary: #880e4f; /* Deep blue */
+  --text-secondary: #ad1457;
+  --accent-color: #f06292;
+  --heart-color: #f48fb1;
+
+  /* Typography */
+  --font-heading: 'Playfair Display', serif;
+  --font-body: 'Lora', serif;
+  --font-script: 'Great Vibes', cursive;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--bg-color);
+  background-image: radial-gradient(circle at center, #ffffff 0%, var(--bg-color) 100%);
+  color: var(--text-secondary);
+  line-height: 1.6;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.script-text {
+  font-family: var(--font-script);
+  font-size: 2.5rem;
+  color: var(--accent-color);
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+  100% { transform: translateY(0px); }
+}
+
+.fade-in {
+  animation: fadeIn 1.5s ease-out forwards;
+  opacity: 0;
+}
+
+.float-anim {
+  animation: float 4s ease-in-out infinite;
+}

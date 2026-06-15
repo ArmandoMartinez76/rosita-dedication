@@ -1,0 +1,195 @@
+.letter-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.paper {
+  position: relative;
+  background-color: var(--letter-bg);
+  width: 100%;
+  min-height: 70vh;
+  padding: 60px 40px 100px 40px; /* Extra padding at bottom for buttons */
+  box-shadow: 0 15px 35px rgba(0,0,0,0.1), 0 5px 15px rgba(0,0,0,0.05);
+  border-radius: 4px;
+  background-image: 
+    linear-gradient(90deg, transparent 79px, #abced4 79px, #abced4 81px, transparent 81px),
+    linear-gradient(#eee .1em, transparent .1em);
+  background-size: 100% 1.2em;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.content {
+  position: relative;
+  z-index: 2;
+  flex-grow: 1;
+  transform-origin: center center;
+}
+
+/* Page Fade Animations */
+.fade-out {
+  animation: pageFadeOut 0.5s ease-in forwards;
+}
+
+.fade-in-content {
+  animation: pageFadeIn 0.6s ease-out forwards;
+}
+
+@keyframes pageFadeOut {
+  0% { transform: scale(1); opacity: 1; }
+  100% { transform: scale(0.98); opacity: 0; }
+}
+
+@keyframes pageFadeIn {
+  0% { transform: scale(0.98); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.page-number {
+  position: absolute;
+  top: -30px;
+  right: 0;
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  opacity: 0.6;
+}
+
+/* Text Fade In Animations */
+p {
+  opacity: 0;
+  animation: fadeInLine 1.5s ease forwards;
+  line-height: 1.2em; /* matches the paper background line height */
+  margin-bottom: 0.6em;
+  font-size: 1.2rem;
+  color: var(--text-secondary);
+}
+
+@keyframes fadeInLine {
+  0% { opacity: 0; transform: translateY(10px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+p.poem-line {
+  text-align: center;
+  font-family: var(--font-script);
+  font-size: 2rem;
+}
+
+p.greeting {
+  text-align: left;
+  margin-bottom: 2em;
+  font-size: 2.8rem;
+  color: var(--text-primary);
+}
+
+p.closing {
+  text-align: right;
+  margin-top: 2em;
+  font-size: 2.5rem;
+  color: var(--text-primary);
+}
+
+.font-bold { font-weight: bold; }
+.mt-4 { margin-top: 1.8em; }
+.mt-6 { margin-top: 3em; }
+
+/* Navigation Buttons */
+.navigation-buttons {
+  display: flex;
+  justify-content: space-between;
+  position: absolute;
+  bottom: 40px;
+  left: 40px;
+  right: 40px;
+  z-index: 5;
+}
+
+.nav-btn {
+  background: transparent;
+  border: 1px solid var(--accent-color);
+  color: var(--text-primary);
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.nav-btn:hover:not([disabled]) {
+  background: var(--accent-color);
+  color: white;
+}
+
+.nav-btn[disabled] {
+  opacity: 0.3;
+  cursor: not-allowed;
+  border-color: #ccc;
+}
+
+.nav-btn.invisible {
+  visibility: hidden;
+}
+
+/* Corner Decorations */
+.decor {
+  position: absolute;
+  width: 40px;
+  height: 40px;
+  border: 2px solid var(--accent-color);
+  opacity: 0.3;
+}
+
+.top-left { top: 15px; left: 15px; border-right: none; border-bottom: none; }
+.top-right { top: 15px; right: 15px; border-left: none; border-bottom: none; }
+.bottom-left { bottom: 15px; left: 15px; border-right: none; border-top: none; }
+.bottom-right { bottom: 15px; right: 15px; border-left: none; border-top: none; }
+
+/* Hearts Container */
+.hearts-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 100;
+  overflow: hidden;
+}
+
+.particle-heart {
+  position: absolute;
+  bottom: -50px;
+  opacity: 0;
+  animation: floatHeart linear forwards;
+}
+
+@keyframes floatHeart {
+  0% { transform: translateY(0) scale(0.5); opacity: 0; }
+  10% { opacity: 1; transform: scale(1.2); }
+  90% { opacity: 1; }
+  100% { transform: translateY(-100vh) scale(1); opacity: 0; }
+}
+
+@media (max-width: 600px) {
+  .paper {
+    padding: 40px 20px 80px 20px;
+  }
+  p { font-size: 1.1rem; }
+  p.greeting { font-size: 2.2rem; }
+  p.closing { font-size: 2rem; }
+  .navigation-buttons {
+    left: 20px;
+    right: 20px;
+  }
+}
